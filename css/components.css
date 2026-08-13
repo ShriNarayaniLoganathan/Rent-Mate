@@ -1,0 +1,140 @@
+/* ================================
+   ROOMMATE CARDS
+================================ */
+
+.roommate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.roommate-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.roommate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.roommate-image {
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+}
+
+.roommate-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.match-score {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    background: #ECFDF5;
+    color: #059669;
+
+    padding: 7px 11px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.roommate-info {
+    padding: 20px;
+}
+
+.roommate-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.roommate-name-row h3 {
+    font-size: 18px;
+}
+
+.roommate-name-row span {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.roommate-profession,
+.roommate-location {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.roommate-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 16px 0;
+}
+
+.roommate-tags span {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.roommate-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.roommate-bottom strong {
+    font-size: 16px;
+}
+
+.roommate-bottom small {
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.view-profile-btn {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.view-profile-btn:hover {
+    text-decoration: underline;
+}
+
+
+@media (max-width: 900px) {
+
+    .roommate-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .roommate-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

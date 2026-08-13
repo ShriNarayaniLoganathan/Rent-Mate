@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>RentMate - Connection Requests</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .header {
+            background: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #777;
+        }
+
+        .request-count {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .requests-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .request-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+        }
+
+        .request-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .request-info p {
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .request-info small {
+            color: #999;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .accept-btn,
+        .reject-btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .accept-btn {
+            background: #22c55e;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        .accept-btn:hover {
+            opacity: 0.85;
+        }
+
+        .reject-btn:hover {
+            opacity: 0.85;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 14px;
+            color: #777;
+        }
+
+        .status {
+            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 20px;
+        }
+
+        .accepted {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .rejected {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        @media (max-width: 650px) {
+
+            .request-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .request-actions {
+                width: 100%;
+            }
+
+            .accept-btn,
+            .reject-btn {
+                flex: 1;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">
+            🏠 RentMate
+        </div>
+
+        <a
+            href="roomates.html"
+            class="back-btn"
+        >
+            ← Find Roommates
+        </a>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+        <div class="page-title">
+
+            <h1>
+                Connection Requests
+            </h1>
+
+            <p>
+                Manage your roommate connection requests.
+            </p>
+
+        </div>
+
+
+        <div
+            class="request-count"
+            id="requestCount"
+        >
+            0 requests
+        </div>
+
+
+        <div
+            class="requests-list"
+            id="requestsList"
+        >
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        // =====================================
+        // RENTMATE - RECEIVED REQUESTS
+        // =====================================
+
+
+        const requestsList =
+            document.getElementById(
+                "requestsList"
+            );
+
+
+        const requestCount =
+            document.getElementById(
+                "requestCount"
+            );
+
+
+        // =====================================
+        // CURRENT USER
+        // =====================================
+
+        const currentUser =
+            localStorage.getItem("currentUser") ||
+            localStorage.getItem("currentProfile") ||
+            "Arjun";
+
+
+        // =====================================
+        // LOAD REQUESTS
+        // =====================================
+
+        async function loadRequests() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        `http://localhost:5000/api/requests/received/${encodeURIComponent(currentUser)}`
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to load requests"
+                    );
+
+                }
+
+
+                displayRequests(
+                    data.requests || []
+                );
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                requestsList.innerHTML = `
+
+                    <div class="empty-state">
+
+                        <h3>
+                            ⚠️ Server unavailable
+                        </h3>
+
+                        <p>
+                            Please make sure the
+                            RentMate backend is running.
+                        </p>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+        // =====================================
+        // DISPLAY REQUESTS
+        // =====================================
+
+        function displayRequests(requests) {
+
+            requestsList.innerHTML = "";
+
+
+            requestCount.textContent =
+                `${requests.length} request${requests.length !== 1 ? "s" : ""}`;
+
+
+            if (requests.length === 0) {
+
+                requestsList.innerHTML = `
+
+                    <div class="empty-state">
+
+                        <h3>
+                            📭 No connection requests
+                        </h3>
+
+                        <p>
+                            You don't have any roommate
+                            requests yet.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            requests.forEach(request => {
+
+                const card =
+                    document.createElement("div");
+
+
+                card.className =
+                    "request-card";
+
+
+                // Pending request
+
+                if (request.status === "pending") {
+
+                    card.innerHTML = `
+
+                        <div class="request-info">
+
+                            <h3>
+                                ${request.sender}
+                            </h3>
+
+                            <p>
+                                "${request.message}"
+                            </p>
+
+                            <small>
+                                Sent on
+                                ${new Date(
+                                    request.createdAt
+                                ).toLocaleDateString()}
+                            </small>
+
+                        </div>
+
+
+                        <div class="request-actions">
+
+                            <button
+                                class="accept-btn"
+                                onclick="updateRequest(
+                                    '${request.id}',
+                                    'accepted'
+                                )"
+                            >
+                                ✓ Accept
+                            </button>
+
+
+                            <button
+                                class="reject-btn"
+                                onclick="updateRequest(
+                                    '${request.id}',
+                                    'rejected'
+                                )"
+                            >
+                                ✕ Reject
+                            </button>
+
+                        </div>
+
+                    `;
+
+                }
+
+
+                // Accepted request
+
+                else if (
+                    request.status === "accepted"
+                ) {
+
+                    card.innerHTML = `
+
+                        <div class="request-info">
+
+                            <h3>
+                                ${request.sender}
+                            </h3>
+
+                            <p>
+                                "${request.message}"
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            class="status accepted"
+                        >
+                            ✓ Connected
+                        </span>
+
+                    `;
+
+                }
+
+
+                // Rejected request
+
+                else {
+
+                    card.innerHTML = `
+
+                        <div class="request-info">
+
+                            <h3>
+                                ${request.sender}
+                            </h3>
+
+                            <p>
+                                "${request.message}"
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            class="status rejected"
+                        >
+                            ✕ Rejected
+                        </span>
+
+                    `;
+
+                }
+
+
+                requestsList.appendChild(card);
+
+            });
+
+        }
+
+
+        // =====================================
+        // ACCEPT / REJECT
+        // =====================================
+
+        async function updateRequest(
+            requestId,
+            status
+        ) {
+
+            try {
+
+                const response =
+                    await fetch(
+                        `http://localhost:5000/api/requests/${requestId}`,
+                        {
+
+                            method: "PATCH",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                status: status,
+
+                                receiver:
+                                    currentUser
+
+                            })
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    alert(
+                        data.message ||
+                        "Unable to update request"
+                    );
+
+                    return;
+
+                }
+
+
+                if (status === "accepted") {
+
+                    alert(
+                        "Connection accepted! 🎉"
+                    );
+
+                } else {
+
+                    alert(
+                        "Request rejected."
+                    );
+
+                }
+
+
+                // Reload requests
+
+                loadRequests();
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                alert(
+                    "Unable to connect to server."
+                );
+
+            }
+
+        }
+
+
+        // =====================================
+        // INITIAL LOAD
+        // =====================================
+
+        loadRequests();
+
+    </script>
+
+
+</body>
+
+</html>

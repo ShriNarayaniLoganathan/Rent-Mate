@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Find a Roommate | RentMate</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+
+                <img
+                    src="assets/logo/rentMate_logo.png"
+                    alt="RentMate"
+                >
+
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="properties.html">
+                    Find a Place
+                </a>
+
+                <a
+                    href="roomates.html"
+                    class="active"
+                >
+                    Find a Roommate
+                </a>
+
+                <a
+                    href="dashboard.html"
+                    class="dashboard-link"
+                >
+                    Dashboard
+                </a>
+
+                <a href="index.html#about">
+                    About
+                </a>
+
+                <a
+                    href="login.html"
+                    class="login-link"
+                >
+                    Login
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- ================= CONNECTION MODAL ================= -->
+
+<div id="connectionModal" class="connection-modal">
+
+    <div class="connection-modal-box">
+
+        <button
+            id="closeModal"
+            class="close-modal"
+        >
+            ×
+        </button>
+
+        <div class="modal-icon">
+            🤝
+        </div>
+
+        <h2>Connect with <span id="modalRoommateName">Roommate</span></h2>
+
+        <p>
+            Send a connection request and start a conversation.
+        </p>
+
+        <textarea
+            id="connectionMessage"
+            placeholder="Write a short message..."
+            rows="4"
+        ></textarea>
+
+        <button
+            id="sendRequestBtn"
+            class="send-request-btn"
+        >
+            Send Request
+        </button>
+
+        <p
+            id="requestSuccess"
+            class="request-success"
+        >
+            ✓ Connection request sent successfully!
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================= SENT REQUESTS ================= -->
+
+<section class="sent-requests-section">
+
+    <div class="container">
+
+        <div class="results-header">
+
+            <div>
+                <span class="section-label">
+                    YOUR ACTIVITY
+                </span>
+
+                <h2>
+                    Sent Requests
+                </h2>
+            </div>
+
+            <span id="sentRequestCount">
+                0 sent
+            </span>
+
+        </div>
+
+        <div id="sentRequestsList">
+
+            <p>
+                No sent requests yet.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- ================= ROOMMATE PAGE ================= -->
+
+    <main class="roommate-page">
+
+        <div class="container">
+
+
+            <!-- HERO -->
+
+            <section class="roommate-hero">
+
+                <span class="section-label">
+                    FIND YOUR MATCH
+                </span>
+
+                <h1>
+                    Find a roommate
+                    <span>who fits your lifestyle.</span>
+                </h1>
+
+                <p>
+                    Tell us what matters to you and
+                    we'll find compatible roommates.
+                </p>
+
+            </section>
+
+
+            <!-- ================= PREFERENCES ================= -->
+
+            <section class="match-box">
+
+                <div class="match-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            YOUR PREFERENCES
+                        </span>
+
+                        <h2>
+                            What kind of roommate
+                            are you looking for?
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="preference-grid">
+
+
+                    <!-- CITY -->
+
+                    <div class="preference-group">
+
+                        <label for="cityPreference">
+                            Preferred City
+                        </label>
+
+                        <select id="cityPreference">
+
+                            <option value="all">
+                                Any City
+                            </option>
+
+                            <option value="Coimbatore">
+                                Coimbatore
+                            </option>
+
+                            <option value="Chennai">
+                                Chennai
+                            </option>
+
+                            <option value="Bangalore">
+                                Bangalore
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- BUDGET -->
+
+                    <div class="preference-group">
+
+                        <label for="budgetPreference">
+                            Monthly Budget
+                        </label>
+
+                        <select id="budgetPreference">
+
+                            <option value="all">
+                                Any Budget
+                            </option>
+
+                            <option value="10000">
+                                Up to ₹10,000
+                            </option>
+
+                            <option value="15000">
+                                Up to ₹15,000
+                            </option>
+
+                            <option value="20000">
+                                Up to ₹20,000
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- LIFESTYLE -->
+
+                    <div class="preference-group">
+
+                        <label for="lifestylePreference">
+                            Lifestyle
+                        </label>
+
+                        <select id="lifestylePreference">
+
+                            <option value="all">
+                                Any Lifestyle
+                            </option>
+
+                            <option value="quiet">
+                                Quiet & Peaceful
+                            </option>
+
+                            <option value="social">
+                                Social & Friendly
+                            </option>
+
+                            <option value="balanced">
+                                Balanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CLEANLINESS -->
+
+                    <div class="preference-group">
+
+                        <label for="cleanlinessPreference">
+                            Cleanliness
+                        </label>
+
+                        <select id="cleanlinessPreference">
+
+                            <option value="all">
+                                No Preference
+                            </option>
+
+                            <option value="high">
+                                Very Clean
+                            </option>
+
+                            <option value="medium">
+                                Moderately Clean
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- FOOD -->
+
+                    <div class="preference-group">
+
+                        <label for="foodPreference">
+                            Food Preference
+                        </label>
+
+                        <select id="foodPreference">
+
+                            <option value="all">
+                                No Preference
+                            </option>
+
+                            <option value="veg">
+                                Vegetarian
+                            </option>
+
+                            <option value="nonveg">
+                                Non-Vegetarian
+                            </option>
+
+                            <option value="both">
+                                Both
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SMOKING -->
+
+                    <div class="preference-group">
+
+                        <label for="smokingPreference">
+                            Smoking
+                        </label>
+
+                        <select id="smokingPreference">
+
+                            <option value="no">
+                                Non-Smoker
+                            </option>
+
+                            <option value="yes">
+                                Smoker
+                            </option>
+
+                            <option value="all">
+                                No Preference
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="findMatchesBtn"
+                    class="primary-btn match-btn"
+                >
+                    Find My Matches →
+                </button>
+
+            </section>
+
+
+            <!-- ================= RESULTS ================= -->
+
+            <section
+                id="matchResults"
+                class="match-results"
+            >
+
+                <div class="results-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            COMPATIBLE ROOMMATES
+                        </span>
+
+                        <h2>
+                            Your Matches
+                        </h2>
+
+                    </div>
+
+                    <span id="matchCount">
+                        0 matches
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="roommateGrid"
+                    class="roommate-grid"
+                >
+
+                    <!-- JavaScript will add cards here -->
+
+                </div>
+
+            </section>
+            <!-- ================= SENT REQUESTS ================= -->
+
+<section class="sent-requests-section">
+
+    <div class="results-header">
+
+        <div>
+            <span class="section-label">
+                YOUR ACTIVITY
+            </span>
+
+            <h2>
+                Sent Requests
+            </h2>
+        </div>
+
+        <span id="sentRequestCount">
+            0 sent
+        </span>
+
+    </div>
+
+    <div
+        id="sentRequestsList"
+        class="sent-requests-list"
+    >
+        <!-- Requests will appear here -->
+    </div>
+
+</section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <div>
+
+                <h3>
+                    RentMate
+                </h3>
+
+                <p>
+                    Find. Match. Move.
+                </p>
+
+            </div>
+
+            <p>
+                © 2026 RentMate
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="js/roomates.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>
